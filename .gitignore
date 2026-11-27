@@ -1,0 +1,26 @@
+# 依赖与构建产物
+node_modules/
+dist/
+*.local
+*.tsbuildinfo
+
+# 本地素材（不进网站仓库）
+命题验证台/
+校招测评日历插件/
+其他作品集/
+补充文件/
+.素材提取/
+
+# AI 开发工具（不进网站仓库）
+.agents/
+.claude/
+.impeccable/
+skills-lock.json
+
+# 编辑器与系统
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+*.log
