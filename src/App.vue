@@ -7,6 +7,7 @@ import ProjectsSection from './components/sections/ProjectsSection.vue'
 import SkillsSection from './components/sections/SkillsSection.vue'
 import VideosSection from './components/sections/VideosSection.vue'
 import InterestsSection from './components/sections/InterestsSection.vue'
+import JobMatcherSection from './components/sections/JobMatcherSection.vue'
 import ContactSection from './components/sections/ContactSection.vue'
 </script>
 
@@ -19,6 +20,7 @@ import ContactSection from './components/sections/ContactSection.vue'
     <SkillsSection />
     <VideosSection />
     <InterestsSection />
+    <JobMatcherSection />
     <ContactSection />
   </main>
   <Footer />

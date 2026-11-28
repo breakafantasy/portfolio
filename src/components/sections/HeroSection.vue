@@ -1,5 +1,7 @@
 <script setup lang="ts">
+import { ref } from 'vue'
 import { profile } from '../../data/profile'
+import { useBouncyAvatar } from '../../composables/useBouncyAvatar'
 
 // public 资源路径前缀（base './' 时是 './'，兼容 GitHub Pages 子路径部署）
 const baseUrl = import.meta.env.BASE_URL
@@ -11,6 +13,19 @@ const tagColors = [
   'bg-blush-200 text-blush-600 border-blush-300',
   'bg-paper-200 text-cocoa-600 border-paper-300',
 ]
+
+/**
+ * Q 弹捏脸头像（阶段二核心）
+ * 透明 PNG 作 WebGL 纹理：拉扯变形 + 弹簧回弹 + 局部泛红
+ * WebGL 不可用 / reduced-motion / 低内存 → 自动回退静态照片
+ */
+const avatarBox = ref<HTMLElement | null>(null)
+const avatar = useBouncyAvatar(avatarBox, {
+  normal: baseUrl + 'avatar/avatar-cutout.webp',
+  skinMask: baseUrl + 'avatar/avatar-skinmask.webp',
+  stiffness: 180,
+  damping: 9,
+})
 </script>
 
 <template>
@@ -27,10 +42,23 @@ const tagColors = [
     </svg>
 
     <div class="mx-auto flex max-w-5xl flex-col items-center gap-10 md:flex-row md:items-center md:gap-14">
-      <!-- 拍立得头像（阶段二升级为可拉扯的 Q 弹 WebGL 头像） -->
+      <!-- Q 弹捏脸头像：WebGL（失败自动回退静态照片） -->
       <div v-reveal class="polaroid w-56 shrink-0 -rotate-2 transition-transform duration-500 hover:rotate-0 md:w-64">
-        <img :src="baseUrl + 'avatar/avatar.jpg'" alt="覃津爰的照片" class="aspect-[3/4] object-cover" draggable="false" />
-        <p class="script-note mt-2.5 text-center text-xl leading-none text-ink-600">that's me!</p>
+        <div
+          ref="avatarBox"
+          class="relative aspect-[3/4] w-full cursor-grab select-none [touch-action:pan-y] active:cursor-grabbing"
+          title="拽拽我的脸试试"
+          @contextmenu.prevent
+        >
+          <img
+            v-if="avatar.failed.value"
+            :src="baseUrl + 'avatar/avatar.jpg'"
+            alt="覃津爰的照片"
+            class="h-full w-full object-cover"
+            draggable="false"
+          />
+        </div>
+        <p class="script-note mt-2.5 text-center text-xl leading-none text-ink-600">that's me! <span class="text-base">(拽拽看)</span></p>
       </div>
 
       <!-- 文字区 -->

@@ -6,6 +6,7 @@ const links = [
   { id: 'projects', label: '项目' },
   { id: 'skills', label: 'Skill' },
   { id: 'videos', label: '视频' },
+  { id: 'interests', label: '塔罗' },
   { id: 'contact', label: '联系' },
 ]
 
